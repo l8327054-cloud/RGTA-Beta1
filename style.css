@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>R GTA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="splash">
+    <h1>R GTA</h1>
+    <p>ОСТРОВ • СВОБОДНЫЙ МИР</p>
+    <button id="play-btn" onclick="document.getElementById('splash').style.display='none'">ИГРАТЬ</button>
+  </div>
+
+  <canvas id="game"></canvas>
+  <div id="cross"></div>
+  <div id="msg"></div>
+
+  <div class="hud">
+    <div class="pill">❤️ <span id="hp">100</span> | 🛡️ <span id="arm">100</span></div>
+    <div class="pill" style="color:#4ade80">💵 <span id="mon">25 000</span> ₽</div>
+    <div class="pill">🔫 <span id="wpn">Кулаки (∞)</span></div>
+    <div class="pill" style="color:#facc15" id="str">☆☆☆☆☆</div>
+  </div>
+
+  <div class="top-r">
+    <div class="btns">
+      <button class="btn" id="b-help">💡</button>
+      <button class="btn" id="b-full">⛶</button>
+      <button class="btn" id="b-dir">🎬 Режиссёр</button>
+      <button class="btn" id="b-shop" style="display:none">🏪 Магазины</button>
+      <button class="btn" id="b-set">⚙️ Настройки</button>
+    </div>
+    <canvas id="mini" width="110" height="110"></canvas>
+  </div>
+
+  <div class="bot">
+    <div id="joy"><div id="stick"></div></div>
+    <div class="acts">
+      <button class="abtn" id="a-wpn">🔄 Оружие</button>
+      <button class="abtn" id="a-jmp">⬆️ Прыжок</button>
+      <button class="abtn" id="a-car" style="background:#eab308;color:#000">🚗 Авто / Вертолёт</button>
+      <button class="abtn" id="a-fire" style="background:#ef4444">🔥 ОГОНЬ</button>
+    </div>
+  </div>
+
+  <div id="p-help" class="panel">
+    <div style="display:flex;justify-content:space-between"><b>💡 Управление</b><button class="btn" onclick="closePanels()">✕</button></div>
+    <div class="row"><span>Ходьба / Газ</span><b>W A S D / Стрелки</b></div>
+    <div class="row"><span>Бег</span><b>Shift</b></div>
+    <div class="row"><span>Поворот камеры</span><b>ПКМ + Мышь или Q / E</b></div>
+    <div class="row"><span>Огонь (очередь)</span><b>ЛКМ (зажать)</b></div>
+    <div class="row"><span>Оружие / Авто / Прыжок</span><b>1–6 / F / Пробел</b></div>
+  </div>
+
+  <div id="p-set" class="panel">
+        <div class="row"><span>👁️ Дальность</span><button id="s-dist">Средняя</button></div>
+    <div style="display:flex;justify-content:space-between"><b>⚙️ Настройки</b><button class="btn" onclick="closePanels()">✕</button></div>
+    <div class="row"><span>Вид камеры</span><button id="s-fp">3-е лицо</button></div>
+    <div class="row"><span>Чувствительность</span><input type="range" id="s-sens" min="1" max="15" value="6"></div>
+    <div class="row"><span>Джойстик</span><button id="s-joy">Показан</button></div>
+    <div class="row"><span>🚗 Трафик машин: <b id="lbl-cars">300%</b></span><input type="range" id="s-cars" min="50" max="300" step="50" value="300"></div>
+    <div class="row"><span>🚶 Трафик людей: <b id="lbl-peds">200%</b></span><input type="range" id="s-peds" min="50" max="300" step="50" value="200"></div>
+  </div>
+
+  <div id="p-dir" class="panel">
+    <div style="display:flex;justify-content:space-between"><b>🎬 Режим Режиссёра</b><button class="btn" onclick="closePanels()">✕</button></div>
+    <div class="row"><span>Бессмертие</span><button id="d-god">Переключить</button></div>
+    <div class="row"><span>+50 000 ₽</span><button id="d-mon">Добавить</button></div>
+    <div class="row"><span>Розыск</span><div><button id="d-s1">+1 ⭐</button> <button id="d-s0">Сброс</button></div></div>
+    <div class="row"><span>Спавн Спорткара</span><button id="d-car">Создать</button></div>
+    <div class="row"><span>Спавн Вертолёта</span><button id="d-hel">Создать</button></div>
+    <div class="row"><span>День / Ночь</span><button id="d-ngt">Сменить</button></div>
+  </div>
+
+  <div id="p-shop" class="panel">
+    <div style="display:flex;justify-content:space-between"><b>🏪 Амму-Нация и Автосалон</b><button class="btn" onclick="closePanels()">✕</button></div>
+    <div class="row"><span>🛡️ Полная броня</span><button onclick="buyArm()">2 000 ₽</button></div>
+    <div class="row"><span>🔫 Узи (очередь)</span><button onclick="buyW('uzi','Узи',5000,true,110,25)">5 000 ₽</button></div>
+    <div class="row"><span>🔫 Автомат АК-47</span><button onclick="buyW('ak','Автомат АК-47',12000,true,120,38)">12 000 ₽</button></div>
+    <div class="row"><span>💥 Дробовик</span><button onclick="buyW('sg','Дробовик',8000,false,600,95)">8 000 ₽</button></div>
+    <div class="row"><span>🚀 РПГ (взрывы)</span><button onclick="buyW('rpg','РПГ',25000,false,900,200)">25 000 ₽</button></div>
+    <div class="row"><span>🏎️ Гиперкар (Автосалон)</span><button onclick="buyCar()">30 000 ₽</button></div>
+    <div class="row"><span>🔧 СТО: Тюнинг и Нитро</span><button onclick="tune()">3 000 ₽</button></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+body { overflow: hidden; background: #0b0e14; font-family: sans-serif; color: #fff; }
+canvas { display: block; width: 100vw; height: 100vh; }
+#splash { position: fixed; inset: 0; z-index: 99; background: radial-gradient(circle, #1e293b, #07090f); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#splash h1 { font-size: 72px; font-weight: 900; letter-spacing: 5px; background: linear-gradient(90deg, #fff, #38bdf8, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+#splash p { color: #94a3b8; margin-bottom: 28px; letter-spacing: 2px; }
+#play-btn { padding: 16px 48px; font-size: 20px; font-weight: 800; border: none; border-radius: 12px; background: linear-gradient(90deg, #38bdf8, #22c55e); color: #090d16; cursor: pointer; }
+#cross { position: fixed; top: 50%; left: 50%; width: 16px; height: 16px; transform: translate(-50%, -50%); pointer-events: none; z-index: 10; }
+#cross::before, #cross::after { content: ''; position: absolute; background: #fff; box-shadow: 0 0 2px #000; }
+#cross::before { top: 7px; left: 0; width: 16px; height: 2px; }
+#cross::after { left: 7px; top: 0; width: 2px; height: 16px; }
+.hud { position: fixed; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 20; }
+.pill { background: rgba(15, 23, 42, 0.8); padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); font-size: 13px; font-weight: 700; }
+.top-r { position: fixed; top: 12px; right: 12px; display: flex; gap: 8px; align-items: flex-start; z-index: 20; }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; max-width: 240px; justify-content: flex-end; }
+.btn { background: rgba(15, 23, 42, 0.85); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+#mini { width: 110px; height: 110px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.35); background: #0284c7; }
+.bot { position: fixed; bottom: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; z-index: 20; }
+#joy { width: 110px; height: 110px; border-radius: 50%; background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.25); position: relative; pointer-events: auto; touch-action: none; }
+#stick { width: 44px; height: 44px; border-radius: 50%; background: #38bdf8; position: absolute; top: 31px; left: 31px; pointer-events: none; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 310px; pointer-events: auto; }
+.abtn { padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(15, 23, 42, 0.88); color: #fff; font-weight: 800; font-size: 13px; cursor: pointer; }
+.panel { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(255,255,255,0.25); border-radius: 14px; padding: 16px; width: min(92vw, 390px); max-height: 80vh; overflow-y: auto; z-index: 50; display: none; }
+.row { display: flex; justify-content: space-between; align-items: center; padding: 8px; background: rgba(255,255,255,0.06); border-radius: 8px; margin-top: 8px; font-size: 13px; }
+.row button { background: #22c55e; color: #052e16; border: none; border-radius: 6px; padding: 5px 10px; font-weight: 800; cursor: pointer; }
+#msg { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.92); border: 1px solid #38bdf8; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; z-index: 40; display: none; }

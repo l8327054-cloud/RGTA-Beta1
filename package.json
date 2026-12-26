@@ -1,0 +1,28 @@
+{
+  "name": "r-gta",
+  "version": "0.1.0-beta.1",
+  "description": "R-GTA — первая бета-версия",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.rgta.beta",
+    "productName": "R-GTA",
+    "files": [
+      "index.html",
+      "style.css",
+      "script.js",
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}
